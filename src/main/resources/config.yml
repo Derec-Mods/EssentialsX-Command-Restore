@@ -4,3 +4,5 @@ commands:
   - give
   - enchant
   - clear
+  - kill
+  - recipe
