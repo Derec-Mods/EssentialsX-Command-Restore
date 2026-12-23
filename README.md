@@ -31,8 +31,17 @@ commands:
 Only add commands that have a `minecraft:` vanilla counterpart.
 
 ## Is this a real bug?
-Yes it is very well documented. 
-https://github.com/EssentialsX/Essentials/issues/6528
+Yes it is very well documented.
+1. [EssentialsX #6528 — disabled-commands fails to unregister commands](https://github.com/EssentialsX/Essentials/issues/6528)
+2. [Essentials overriding vanilla commands (r/admincraft)](https://www.reddit.com/r/admincraft/comments/fa0r7s/essentials_overriding_vanilla_commands/)
+3. [How to fix EssentialsX overriding vanilla commands (r/admincraft)](https://www.reddit.com/r/admincraft/comments/1syog5t/how_to_fix_essentialsx_overriding_vanilla/)
+4. [How to disable commands in EssentialsX / revert to vanilla (r/admincraft)](https://www.reddit.com/r/admincraft/comments/145sug5/how_to_disable_the_in_essentialsx_how_to_revert/)
+5. [How to override some Essentials commands with vanilla (r/admincraft)](https://www.reddit.com/r/admincraft/comments/10k27tm/how_to_override_some_essentials_commands_with/)
+6. [Is it possible to still have all the Essentials features without overriding vanilla (r/admincraft)](https://www.reddit.com/r/admincraft/comments/e2xayt/is_it_possible_to_still_have_all_the_essentials/)
+7. [Vanilla commands don't work after getting Essentials plugin (SpigotMC)](https://www.spigotmc.org/threads/vanilla-commands-dont-work-after-getting-essentials-plugin.435463/)
+8. [EssentialsX overriding default commands (SpigotMC)](https://www.spigotmc.org/threads/essentialsx-overriding-default-commands.202111/)
+9. [EssentialsX overriding other plugins' commands (SpigotMC)](https://www.spigotmc.org/threads/essentialsx-overriding-other-plugins-commands.268951/)
+10. [Vanilla commands in Spigot 1.14 (SpigotMC)](https://www.spigotmc.org/threads/vanilla-commands-in-spigot-1-14.370891/)
 
 ## Credits
 Developed by DerexXD for derex smp.
