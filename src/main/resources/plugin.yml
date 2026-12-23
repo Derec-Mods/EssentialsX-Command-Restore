@@ -1,0 +1,9 @@
+name: EssentialsXCommandRestore
+version: '${version}'
+main: io.github.derexxd.essentialsxcommandrestore.EssentialsXCommandRestore
+api-version: '1.21'
+prefix: EssentialsXCommandRestore
+authors: [ DerexXD ]
+description: Restores vanilla Brigadier commands shadowed by EssentialsX
+website: https://www.derekchen.dev/
+softdepend: [ Essentials ]
