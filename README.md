@@ -47,4 +47,4 @@ Yes it has been documented since at least **2013** on Reddit, and since **2016**
 13. [Vanilla commands in Spigot 1.14 (SpigotMC)](https://www.spigotmc.org/threads/vanilla-commands-in-spigot-1-14.370891/)
 
 ## Credits
-Developed by DerexXD for derex smp.
+Developed by DerexXD
