@@ -5,6 +5,7 @@ import com.mojang.brigadier.tree.CommandNode;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import com.mojang.brigadier.tree.RootCommandNode;
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -27,6 +28,12 @@ public class EssentialsXCommandRestore extends JavaPlugin implements Listener {
         saveDefaultConfig();
         commands = getConfig().getStringList("commands");
         getServer().getPluginManager().registerEvents(this, this);
+
+        Bukkit.getLogger().info("");
+        Bukkit.getServer().getConsoleSender().sendMessage(ChatColor.GREEN + "  |_________|");
+        Bukkit.getServer().getConsoleSender().sendMessage(ChatColor.GREEN + "  | DerexXD |     EssentialsX Command Restore v" + getDescription().getVersion());
+        Bukkit.getServer().getConsoleSender().sendMessage(ChatColor.GREEN + "  |_________|     Running on " + Bukkit.getName() + " - " + Bukkit.getVersion());
+        Bukkit.getLogger().info("");
     }
 
     @EventHandler
