@@ -10,9 +10,9 @@ Restores pure vanilla commands (`minecraft:<cmd>`) that Essentials plugin aka Es
 
 ## How it works
 Two ticks after `ServerLoadEvent` (after EssentialsX finishes its delayed command swap), this plugin:
-1. Replaces each configured command in `Bukkit.getCommandMap().getKnownCommands()` with `minecraft:<cmd>`.
-2. Invokes `CraftServer#syncCommands()` so Brigadier's command dispatcher rebuilds cleanly.
-3. Calls `player.updateCommands()` for online players (there really shouldn't be any yet)
+1. Fetches the real vanilla node for `minecraft:<cmd>` from the server's Brigadier `RootCommandNode` (falling back to `VanillaCommandWrapper.vanillaCommand`), unwrapping Paper's `ShadowBrigNode.handle` if wrapped.
+2. Bypasses `BukkitBrigForwardingMap.put()` (which wraps mismatched command names like `minecraft:tp` under `tp` in a legacy `BukkitCommandNode`) by calling `removeCommand(label)` on the Brigadier root directly and adding the unwrapped vanilla node (cloned under `label` if its name differs).
+3. Invokes `CraftServer#syncCommands()` and `player.updateCommands()` so clients receive the real Brigadier tree.
 
 No per-tick tasks, no event listeners during gameplay, zero runtime overhead.
 

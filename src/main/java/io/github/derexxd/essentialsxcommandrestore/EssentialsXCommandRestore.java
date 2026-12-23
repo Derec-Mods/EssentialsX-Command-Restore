@@ -68,28 +68,30 @@ public class EssentialsXCommandRestore extends JavaPlugin implements Listener {
                 continue;
             }
 
+            CommandNode replacement = vanillaNode.getName().equals(label) ? vanillaNode : cloneNode(label, vanillaNode);
             if (!removeCommand(root, label)) {
                 continue;
             }
-            if (vanillaNode.getName().equals(label)) {
-                root.addChild(vanillaNode);
-            } else {
-                LiteralCommandNode clone = new LiteralCommandNode(
-                        label,
-                        vanillaNode.getCommand(),
-                        vanillaNode.getRequirement(),
-                        vanillaNode.getRedirect(),
-                        vanillaNode.getRedirectModifier(),
-                        vanillaNode.isFork()
-                );
-                for (Object child : vanillaNode.getChildren()) {
-                    clone.addChild((CommandNode) child);
-                }
-                root.addChild(clone);
-            }
+            root.addChild(replacement);
             getLogger().info("Restored /" + label + " to vanilla Brigadier node");
         }
         syncCommands();
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private CommandNode cloneNode(String label, CommandNode source) {
+        LiteralCommandNode clone = new LiteralCommandNode(
+                label,
+                source.getCommand(),
+                source.getRequirement(),
+                source.getRedirect(),
+                source.getRedirectModifier(),
+                source.isFork()
+        );
+        for (Object child : source.getChildren()) {
+            clone.addChild((CommandNode) child);
+        }
+        return clone;
     }
 
     private RootCommandNode getBrigadierRoot() {
@@ -106,15 +108,29 @@ public class EssentialsXCommandRestore extends JavaPlugin implements Listener {
     }
 
     private CommandNode getVanillaNode(Command vanilla, RootCommandNode root, String label) {
-        try {
-            Field field = vanilla.getClass().getField("vanillaCommand");
-            Object node = field.get(vanilla);
-            if (node instanceof CommandNode cmdNode) {
-                return cmdNode;
+        CommandNode node = root.getChild("minecraft:" + label);
+        if (node == null) {
+            try {
+                Field field = vanilla.getClass().getField("vanillaCommand");
+                if (field.get(vanilla) instanceof CommandNode cmdNode) {
+                    node = cmdNode;
+                }
+            } catch (ReflectiveOperationException ignored) {
             }
-        } catch (ReflectiveOperationException ignored) {
         }
-        return root.getChild("minecraft:" + label);
+        if (node != null && node.getClass().getSimpleName().equals("ShadowBrigNode")) {
+            try {
+                Field handleField = node.getClass().getDeclaredField("handle");
+                handleField.setAccessible(true);
+                if (handleField.get(node) instanceof CommandNode unwrapped) {
+                    return unwrapped;
+                }
+            } catch (ReflectiveOperationException e) {
+                getLogger().warning("Failed to unwrap ShadowBrigNode for minecraft:" + label + ": " + e.getMessage());
+                return null;
+            }
+        }
+        return node;
     }
 
     private boolean removeCommand(RootCommandNode root, String label) {
