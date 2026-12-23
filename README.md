@@ -4,6 +4,8 @@
 
 Restores pure vanilla commands (`minecraft:<cmd>`) that Essentials plugin aka EssentialsX usually overrides on Minecraft servers, including inside `/execute ... run ...` and full tab-completion, without touching `commands.yml`.
 
+Disclaimer: EssentialsX is an amazing plugin and I've seen it grow on almost every single friend group smp I've played on since my elementary school days using Aternos, it is just that this bug is so frustrating to try to pinpoint and fix!!
+
 ## Why this exists
 - Putting a command in EssentialsX's `disabled-commands:` does not exactly work, at least as of December 2026. It's a bug I've faced a lot ever since my middle school Minecraft server hosting days, and an annoying little quirk :( I'm sure there are already a lot of fixes, and I've seen github issues and code changes that say it is fixed now, but I still face this issue to this day and was at my wits end so I decided to code this. People have said a lot of fixes over the past 10 years but they have not fixed the specific use case I've been stuck with
 - Using `commands.yml` aliases like `tp: ["minecraft:tp $1-"]` breaks Brigadier tab-completion.
