@@ -30,9 +30,10 @@ public class EssentialsXCommandRestore extends JavaPlugin implements Listener {
     }
 
     private void restoreCommands() {
+        if (commands.isEmpty()) {
+            return;
+        }
         Map<String, Command> knownCommands = Bukkit.getCommandMap().getKnownCommands();
-        boolean changed = false;
-
         for (String raw : commands) {
             if (raw == null || raw.isBlank()) {
                 continue;
@@ -43,19 +44,13 @@ public class EssentialsXCommandRestore extends JavaPlugin implements Listener {
                 getLogger().warning("No vanilla command found for minecraft:" + label);
                 continue;
             }
-
-            Command current = knownCommands.get(label);
-            if (current != vanilla) {
+            if (knownCommands.get(label) != vanilla) {
                 knownCommands.remove(label);
                 knownCommands.put(label, vanilla);
-                changed = true;
                 getLogger().info("Restored /" + label + " to vanilla minecraft:" + label);
             }
         }
-
-        if (changed) {
-            syncCommands();
-        }
+        syncCommands();
     }
 
     private void syncCommands() {
